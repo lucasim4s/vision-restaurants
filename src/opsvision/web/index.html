@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do salão</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◉</span>
+      <h1>Painel do salão</h1>
+    </div>
+    <div class="run-picker">
+      <label for="run-select">Execução</label>
+      <select id="run-select"></select>
+      <span id="status-pill" class="pill">—</span>
+      <span id="clock" class="clock" title="Tempo do vídeo">00:00</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card stage-card">
+      <div class="card-head">
+        <h2>Câmera</h2>
+        <div class="toggles">
+          <label><input type="checkbox" id="show-boxes" checked> Pessoas e objetos</label>
+          <label><input type="checkbox" id="show-zones" checked> Zonas</label>
+          <button id="edit-toggle" class="btn ghost" type="button">Editar zonas</button>
+        </div>
+      </div>
+      <div id="stage" class="stage">
+        <video id="video" muted playsinline controls preload="metadata"></video>
+        <canvas id="overlay"></canvas>
+        <p id="stage-empty" class="stage-empty" hidden>Vídeo indisponível neste computador: mostrando só as zonas.</p>
+      </div>
+      <div id="editor" class="editor" hidden>
+        <p class="hint">Clique na imagem para adicionar vértices; arraste vértices existentes para ajustar.
+          As zonas salvas valem a partir da próxima análise (<code>opsvision run</code>).</p>
+        <div class="editor-row">
+          <input id="zone-id" placeholder="id (ex.: mesa_5)" maxlength="40">
+          <select id="zone-kind">
+            <option value="table">Mesa</option>
+            <option value="counter">Caixa / balcão</option>
+            <option value="staff_only">Área de funcionários</option>
+            <option value="aisle">Corredor</option>
+          </select>
+          <button id="zone-new" class="btn" type="button">Nova zona</button>
+          <button id="zone-finish" class="btn" type="button" disabled>Concluir zona</button>
+          <button id="zone-save" class="btn primary" type="button">Salvar no YAML</button>
+        </div>
+        <ul id="zone-list" class="zone-list"></ul>
+        <p id="editor-msg" class="msg" role="status"></p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw free"></span>Livre</li>
+        <li><span class="sw occupied"></span>Ocupada</li>
+        <li><span class="sw needs_cleaning"></span>Aguardando limpeza</li>
+        <li><span class="sw unknown"></span>Não observada</li>
+        <li><span class="sw customer"></span>Cliente</li>
+        <li><span class="sw staff"></span>Funcionário</li>
+      </ul>
+    </section>
+
+    <section class="side">
+      <div class="card">
+        <div class="card-head"><h2>Indicadores</h2><span id="kpi-note" class="note"></span></div>
+        <div id="kpis" class="kpis"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Mesas</h2><span id="tables-note" class="note"></span></div>
+        <ul id="tables" class="tables"></ul>
+      </div>
+    </section>
+
+    <section class="card events-card">
+      <div class="card-head">
+        <h2>Histórico de eventos</h2>
+        <select id="event-filter" aria-label="Filtrar eventos">
+          <option value="">Todos</option>
+          <option value="session_started,session_ended">Sessões</option>
+          <option value="staff_visit,first_service">Atendimento</option>
+          <option value="delivery">Entregas</option>
+          <option value="table_cleaned">Limpeza</option>
+          <option value="counter_visit">Caixa</option>
+          <option value="alert">Alertas</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="events">
+          <thead><tr><th>Tempo</th><th>Evento</th><th>Mesa</th><th>Confiança</th><th>Detalhes</th></tr></thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
