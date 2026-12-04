@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opsvision"
+version = "0.1.0"
+description = "Inteligência operacional para restaurantes com visão computacional 100% local (PoC para Mac Apple Silicon)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.0",
+  "opencv-python>=4.10",
+  "pyyaml>=6.0",
+  "pydantic>=2.7",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+# Ultralytics (código e pesos YOLO) é AGPL-3.0: ver THIRD_PARTY_NOTICES.md
+vision = ["ultralytics>=8.4", "lap>=0.5"]  # lap: exigido pelo rastreador ByteTrack
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+opsvision = "opsvision.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+opsvision = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

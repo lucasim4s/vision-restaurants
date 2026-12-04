@@ -1,0 +1,46 @@
+# Exemplo de configuração de câmera.
+# Coordenadas são frações da imagem (0 = esquerda/topo, 1 = direita/base): trocar a
+# resolução não quebra o mapa. Desenhe/edite pelo dashboard (opsvision serve).
+# Configurações reais ficam fora do git (.gitignore): copie este arquivo e renomeie.
+schema_version: 1
+camera_id: exemplo
+# balcao_entrega_mesa: pedido no caixa e entrega na mesa (Local A)
+# misto: garçom na mesa + balcão (Local B)
+profile: balcao_entrega_mesa
+zones:
+  - id: mesa_1
+    kind: table          # contorne a mesa INCLUINDO as cadeiras
+    seats: 4
+    polygon: [[0.05, 0.55], [0.35, 0.55], [0.35, 0.95], [0.05, 0.95]]
+  - id: mesa_2
+    kind: table
+    seats: 4
+    polygon: [[0.55, 0.55], [0.85, 0.55], [0.85, 0.95], [0.55, 0.95]]
+  - id: caixa
+    kind: counter        # onde o cliente fica em pé para pedir/pagar
+    polygon: [[0.40, 0.10], [0.70, 0.10], [0.70, 0.35], [0.40, 0.35]]
+  - id: atras_do_balcao
+    kind: staff_only     # só funcionários pisam aqui: quem passa por ela vira "funcionário"
+    polygon: [[0.40, 0.00], [0.70, 0.00], [0.70, 0.09], [0.40, 0.09]]
+thresholds:
+  min_overlap: 0.15
+  arrival_seconds: 15
+  departure_seconds: 45
+  staff_visit_min_seconds: 2
+  staff_visit_gap_seconds: 5
+  staff_multi_table_count: 3
+  staff_multi_table_window_seconds: 300
+  customer_lock_seconds: 120
+  object_window_seconds: 20
+  counter_min_dwell_seconds: 10
+  track_cleaning: true
+  wait_alert_seconds: 300
+  cleaning_alert_seconds: 300
+  stale_seconds: 10
+vision:
+  model: yolo26n.pt
+  device: auto           # auto = Apple GPU (mps) se disponível, senão cpu
+  image_size: 640
+  confidence: 0.3
+  target_fps: 3          # quadros analisados por segundo de vídeo (poupa bateria/temperatura)
+  detect_objects: true
